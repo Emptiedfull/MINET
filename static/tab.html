@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExMinet - FastAPI Static Server</title>
+    <meta name="description" content="ExMinet FastAPI static file server">
+    <link rel="stylesheet" href="/static/styles/global.css">
+    <link rel="stylesheet" href="/static/styles/navbar.css">
+    <link rel="stylesheet" href="/static/styles/tab.css">
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+
+     <nav class="navbar">
+        <div class="nav-item search">
+            <div class="search-wrapper">
+                <img src="/static/images/icons/search.png" class="search-icon" alt="Search">
+                <input type="text" placeholder="Search...">
+            </div>
+        </div>
+        <div class="nav-item hyperlinks">
+            <a class="nav-button active" href="/static/index.html" id="home">Home</a>
+            
+            <a id="Utilities" class="nav-dropdown">Utilities <img class="dropIcon" src="/static/images/icons/drop.png">
+                <div class="dropdown news-dropdown">
+                    <span class="dropdown-item" id="locker">Locker</span>
+                    <span class="dropdown-item" id="banking">Banking</span>
+                </div>
+            </a>
+            <a class="nav-dropdown">News <img class="dropIcon" src="/static/images/icons/drop.png">
+                <div class="dropdown news-dropdown">
+                    <span class="dropdown-item" id="stocks">Stocks</span>
+                    <span class="dropdown-item" id="ammendments">Ammendments</span>
+                    <span class="dropdown-item" id="trackpad">trackpad</span>
+                </div>
+            </a>
+            <a class="nav-button" id="contact">Contact Us 
+            </a>
+            <a class="nav-button profile-icon" id="profile" href="/profile"><img src="/static/images/icons/profile.png"></a>
+        </div>
+    </nav>
+
+    <div class="Hero-text">
+        <h1>Trackpad</h1>
+    </div>
+    <div class="main-content">
+        <div class="computer-icon">
+            <img src="/static/images/tab.png" alt="Our Trackpad" usemap="#tab">
+            <map name="tab">
+                <area shape="circle" coords="828,73,28" href="" alt="Power Button" 
+                      data-popup-title="CUSTOM ENP CHIP" 
+                      data-popup-content="Powered by the latest ENP chip, ensuring fast and reliable performance."
+                      onclick="h1(event)" onmouseover="showPopup(event)" onmouseout="hidePopup()">
+                
+                <area shape="circle" coords="449,62,40" href="" alt="Home Button" 
+                      data-popup-title="2MP Camera" 
+                      data-popup-content="High-resolution 2MP camera for clear video calls and photos."
+                      onclick="h1(event)" onmouseover="showPopup(event)" onmouseout="hidePopup()">
+                
+                <area shape="circle" coords="90,63,38" href="" alt="Settings Button" 
+                      data-popup-title="24/7 GPS" 
+                      data-popup-content="Integrated GPS for real-time location tracking and navigation."
+                      onclick="h1(event)" onmouseover="showPopup(event)" onmouseout="hidePopup()">
+                
+                <area shape="rect" coords="24,295,96,426" href="" alt="Touch Panel" 
+                      data-popup-title="Speaker" 
+                      data-popup-content="High-quality speaker for clear audio output, perfect for music and calls."
+                      onclick="h1(event)" onmouseover="showPopup(event)" onmouseout="hidePopup()">
+                
+                <area shape="circle" coords="828,234,26" href="" alt="Menu Button" 
+                      data-popup-title="Menu" 
+                      data-popup-content="Access context menu and options"
+                      onclick="h1(event)" onmouseover="showPopup(event)" onmouseout="hidePopup()">
+                
+                <area shape="circle" coords="825,273,26" href="" alt="Back Button" 
+                      data-popup-title="Back" 
+                      data-popup-content="Return to previous screen"
+                      onclick="h1(event)" onmouseover="showPopup(event)" onmouseout="hidePopup()">
+                
+                <area shape="circle" coords="825,325,35" href="" alt="Select Button" 
+                      data-popup-title="Select/Enter" 
+                      data-popup-content="Confirm selection or enter command"
+                      onclick="h1(event)" onmouseover="showPopup(event)" onmouseout="hidePopup()">
+                
+                <area shape="circle" coords="825,375,26" href="" alt="Volume Down" 
+                      data-popup-title="Volume Down" 
+                      data-popup-content="Decrease system volume"
+                      onclick="h1(event)" onmouseover="showPopup(event)" onmouseout="hidePopup()">
+                
+                <area shape="circle" coords="825,415,26" href="" alt="Volume Up" 
+                      data-popup-title="Volume Up" 
+                      data-popup-content="Increase system volume"
+                      onclick="h1(event)" onmouseover="showPopup(event)" onmouseout="hidePopup()">
+            </map>
+        </div>
+    </div>
+
+    <!-- Popup Element -->
+    <div id="hover-popup" class="hover-popup">
+        <div class="popup-header">
+            <span class="popup-title">Button Info</span>
+        </div>
+        <div class="popup-content">
+            <p class="popup-text">Button description goes here</p>
+        </div>
+    </div>
+
+</body>
+<script src="/static/scripts/navbar.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/image-map-resizer@1.0.10/js/imageMapResizer.min.js"></script>
+<script>
+    window.onload = function () {
+        imageMapResize();
+    };
+
+    let popup = null;
+    let popupTimeout = null;
+
+    function showPopup(event) {
+        clearTimeout(popupTimeout);
+        console.log("Popup shown for area:", event.target);
+        
+        if (!popup) {
+            popup = document.getElementById('hover-popup');
+        }
+
+        const area = event.target;
+        const title = area.getAttribute('data-popup-title');
+        const content = area.getAttribute('data-popup-content');
+
+        // Update popup content
+        popup.querySelector('.popup-title').textContent = title;
+        popup.querySelector('.popup-text').textContent = content;
+
+        // Position popup near cursor
+        const x = event.clientX;
+        const y = event.clientY;
+        
+        popup.style.left = (x + 15) + 'px';
+        popup.style.top = (y - 10) + 'px';
+        popup.style.display = 'block';
+        popup.style.opacity = '1';
+
+        // Adjust position if popup goes off-screen
+        setTimeout(() => {
+            const rect = popup.getBoundingClientRect();
+            if (rect.right > window.innerWidth) {
+                popup.style.left = (x - rect.width - 15) + 'px';
+            }
+            if (rect.bottom > window.innerHeight) {
+                popup.style.top = (y - rect.height - 10) + 'px';
+            }
+        }, 10);
+    }
+
+    function hidePopup() {
+        if (popup) {
+            popupTimeout = setTimeout(() => {
+                popup.style.opacity = '0';
+                setTimeout(() => {
+                    popup.style.display = 'none';
+                }, 200);
+            }, 100);
+        }
+    }
+
+    // Track mouse movement for better popup positioning
+    document.addEventListener('mousemove', function(e) {
+        if (popup && popup.style.display === 'block') {
+            const x = e.clientX;
+            const y = e.clientY;
+            popup.style.left = (x + 15) + 'px';
+            popup.style.top = (y - 10) + 'px';
+        }
+    });
+</script>
+</html>

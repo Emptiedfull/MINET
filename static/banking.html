@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExMinet - FastAPI Static Server</title>
+    <meta name="description" content="ExMinet FastAPI static file server">
+    <link rel="stylesheet" href="/static/styles/global.css">
+    <link rel="stylesheet" href="/static/styles/navbar.css?v=9">
+    <link rel="stylesheet" href="/static/styles/banking.css?v=0">
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+
+      <nav class="navbar">
+        <div class="nav-item search">
+            <div class="search-wrapper">
+                <img src="/static/images/icons/search.png" class="search-icon" alt="Search">
+                <input type="text" placeholder="Search...">
+            </div>
+        </div>
+        <div class="nav-item hyperlinks">
+            <a class="nav-button active" href="/static/index.html" id="home">Home</a>
+            
+            <a id="Utilities" class="nav-dropdown">Utilities <img class="dropIcon" src="/static/images/icons/drop.png">
+                <div class="dropdown news-dropdown">
+                    <span class="dropdown-item" id="locker">Locker</span>
+                    <span class="dropdown-item" id="banking">Banking</span>
+                </div>
+            </a>
+            <a class="nav-dropdown">News <img class="dropIcon" src="/static/images/icons/drop.png">
+                <div class="dropdown news-dropdown">
+                    <span class="dropdown-item" id="stocks">Stocks</span>
+                    <span class="dropdown-item" id="ammendments">Ammendments</span>
+                    <span class="dropdown-item" id="trackpad">trackpad</span>
+                </div>
+            </a>
+            <a class="nav-button" id="contact">Contact Us 
+            </a>
+            <a class="nav-button profile-icon" id="profile" href="/profile"><img src="/static/images/icons/profile.png"></a>
+        </div>
+    </nav>
+    <div class="hero-text">
+        <h1>Banking<img src="/static/images/icons/bank.png"></h1>
+    </div>
+
+    <div class="banking-container">
+        <div class="account-header">
+            <div class="balance-container">
+                <span class="balance-title">
+                    Account Balance
+                </span>
+                <span class="balance-amount">
+                    ₹ 1,00,000
+                </span>
+            </div>  
+            <div class="account-actions">
+                <span class="pay payment-open">Pay</span>
+               
+            </div>
+        </div>
+        <div class="transaction-container">
+            <h1 class="transaction-title">Transactions</h1>
+            <div class="transaction-search">
+                <div class="search-wrapper">
+                    <img src="/static/images/icons/search.png" class="search-icon" alt="Search">
+                    <input type="text" placeholder="Search transactions...">
+                </div>
+            </div>
+            <div class="transaction-list">
+            </div>
+        </div>
+    </div>
+
+    <div class="complete-window">
+        <div class="complete-header">
+            <span class="complete-header-title">Complete Payment</span>
+            <img class="complete-close" src="/static/images/icons/cross.png" id="complete-close">
+        </div>
+        <div class="complete-content">
+            <div class="complete-content-header">
+                <span class="reciever-name">Reciever: <span id="reciever-name">DemoUser</span></span>
+                <span class="reciever-id">ID: <span id="reciever-id">123456789</span> </span>
+            </div>
+            <div class="complete-details">
+                <div class="complete-description-container">
+                    <span class="complete-description">Description</span>
+                    <input type="text" class="complete-description-input" placeholder="Notes">
+                </div>
+                <div class="complete-amount-container">
+                    <span class="complete-amount-title">Amount</span>
+                    <input type="number" class="complete-amount-input" placeholder="Enter amount">
+                </div>
+                <button id="confirm-amount-btn" class="confirm-amount-btn">CONFIRM</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="payment-window">
+        <div class="payment-header">
+            <span class="payment-header-title">Make a Payment</span>
+            <img class="payment-close" src="/static/images/icons/cross.png" id="payment-close">
+        </div>
+        <div class="payment-details">
+            <h1>Choose method</h1>
+            <div class="payment-options">
+                <div class="option scan-btn" id="upi-option">
+                    <img src="/static/images/icons/camera.png" class="option-icon">
+                    <span class="option-title ">Scan Kanav Card</span>
+                </div>
+                <div class="option" id="bank-transfer-option">
+                    <img src="/static/images/icons/profile.png" class="option-icon">
+                    <span class="option-title">Direct ID </span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="transaction-window">  
+        <img src="/static/images/icons/stamp.png" class="transaction-icon">
+        <div class="transaction-header">
+            <span class="transaction-header-title">Transaction Details</span>
+             <img class="transaction-close" src="/static/images/icons/cross.png" id="transaction-close">
+        </div>
+        <div class="transaction-details">
+           <div class="detail-header">
+                <span class="sender container">Sender: <span class="target-value">Anika Gurt</span></span>
+                <span class="amount container">Amount: <span class="amount-value">₹ 10,000</span></span>
+            </div>
+            <div class="detail-main">
+                <span class="id container">Transaction ID: <span class="id-value">182202</span></span>
+                
+                <span class="date container">Date: <span class="date-value">2023-10-01</span></span>
+                <span class="status container">Status: <span class="status-value">Completed</span></span>
+                <span class="type container">Type: <span class="type-value debit">Debit</span></span>
+                <span class="description container">Description: <span class="description-value">Payment for services rendered</span></span>
+                
+            </div>
+        </div>
+    </div>
+
+     <input type="file" id="image-input" accept="image/*" capture="environment" style="display: none;">
+   
+</body>
+<script src="/static/scripts/auth.js"></script>
+<script src="/static/scripts/navbar.js"></script>
+<script src="/static/scripts/paymentwindow.js?v=2"></script>
+<script src="/static/scripts/bankingwindow.js"></script>
+<script src="/static/scripts/completewindow.js"></script>
+<script src="/static/scripts/banking.js?v=2"></script>
+<script src="/static/scripts/paymentHandling.js"></script>
+</html>

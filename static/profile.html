@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExMinet - FastAPI Static Server</title>
+    <meta name="description" content="ExMinet FastAPI static file server">
+    <link rel="stylesheet" href="/static/styles/global.css">
+    <link rel="stylesheet" href="/static/styles/navbar.css">
+    <link rel="stylesheet" href="/static/styles/profile.css?v=23329">
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+
+     <nav class="navbar">
+        <div class="nav-item search">
+            <div class="search-wrapper">
+                <img src="/static/images/icons/search.png" class="search-icon" alt="Search">
+                <input type="text" placeholder="Search...">
+            </div>
+        </div>
+        <div class="nav-item hyperlinks">
+            <a class="nav-button active" href="/static/index.html" id="home">Home</a>
+            
+            <a id="Utilities" class="nav-dropdown">Utilities <img class="dropIcon" src="/static/images/icons/drop.png">
+                <div class="dropdown news-dropdown">
+                    <span class="dropdown-item" id="locker">Locker</span>
+                    <span class="dropdown-item" id="banking">Banking</span>
+                </div>
+            </a>
+            <a class="nav-dropdown">News <img class="dropIcon" src="/static/images/icons/drop.png">
+                <div class="dropdown news-dropdown">
+                    <span class="dropdown-item" id="stocks">Stocks</span>
+                    <span class="dropdown-item" id="ammendments">Ammendments</span>
+                    <span class="dropdown-item" id="trackpad">trackpad</span>
+                </div>
+            </a>
+            <a class="nav-button" id="contact">Contact Us 
+            </a>
+            <a class="nav-button profile-icon" id="profile" href="/profile"><img src="/static/images/icons/profile.png"></a>
+        </div>
+    </nav>
+    <div class="hero-text">
+        <h1>Profile</h1>
+    </div>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <img class="profile-image" src="/static/images/icons/profile.png" alt="Profile Image">
+            <div class="profile-header-info">
+                <p class="profile-name"><span id="name">YO GURT</span></p>
+                <p class="profile-email stat">EMAIL: <span id="email">yogurt@enp.com</span></p>
+                <p class="device-id stat">DEVICE-ID: <span id="device_id">D2120</span> </p>
+                <p class="age stat">AGE: <span id="age">12</span></p>
+                <p class="gender stat">GENDER: <span id="gender">Male</span></p>
+            </div>
+        </div>
+       
+        <div class="profile-logout">
+            LOG OUT
+        </div>
+    </div>  
+
+    
+
+</body>
+<script src="/static/scripts/auth.js?v=200"></script>
+<script src="/static/scripts/navbar.js"></script>
+<script src="/static/scripts/profile.js?v=90"></script>
+
+</html>
